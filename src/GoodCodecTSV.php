@@ -339,7 +339,7 @@ class GoodCodecTSV
             }
             $row = array();
             foreach (\explode("\t", $s) as $str) {
-                $row[] = $str === "\N" ? null : ($need_iconv ? \iconv("UTF-8", $out_charset, \strtr($str, array("\\b" => "\x08", "\\f" => "\x0c", "\\r" => "\r", "\\n" => "\n", "\\t" => "\t", "\0" => "\x00", "\\'" => "'", "\\\\" => "\\"))) : \strtr($str, array("\\b" => "\x08", "\\f" => "\x0c", "\\r" => "\r", "\\n" => "\n", "\\t" => "\t", "\0" => "\x00", "\\'" => "'", "\\\\" => "\\")));
+                $row[] = $str === "\N" ? null : ($need_iconv ? \iconv("UTF-8", $out_charset, \strtr($str, array("\\b" => "\x08", "\\f" => "\x0c", "\\r" => "\r", "\\n" => "\n", "\\t" => "\t", "\\0" => "\x00", "\\'" => "'", "\\\\" => "\\"))) : \strtr($str, array("\\b" => "\x08", "\\f" => "\x0c", "\\r" => "\r", "\\n" => "\n", "\\t" => "\t", "\\0" => "\x00", "\\'" => "'", "\\\\" => "\\")));
             }
             if ($skip_lines > 0) {
                 $skip_lines--;
@@ -373,7 +373,7 @@ class GoodCodecTSV
             //}
             $row = array();
             foreach (\explode("\t", $r) as $str) {
-                $row[] = $str === "\N" ? null : ($need_iconv ? \iconv("UTF-8", $out_charset, \strtr($str, array("\\b" => "\x08", "\\f" => "\x0c", "\\r" => "\r", "\\n" => "\n", "\\t" => "\t", "\0" => "\x00", "\\'" => "'", "\\\\" => "\\"))) : \strtr($str, array("\\b" => "\x08", "\\f" => "\x0c", "\\r" => "\r", "\\n" => "\n", "\\t" => "\t", "\0" => "\x00", "\\'" => "'", "\\\\" => "\\")));
+                $row[] = $str === "\N" ? null : ($need_iconv ? \iconv("UTF-8", $out_charset, \strtr($str, array("\\b" => "\x08", "\\f" => "\x0c", "\\r" => "\r", "\\n" => "\n", "\\t" => "\t", "\\0" => "\x00", "\\'" => "'", "\\\\" => "\\"))) : \strtr($str, array("\\b" => "\x08", "\\f" => "\x0c", "\\r" => "\r", "\\n" => "\n", "\\t" => "\t", "\\0" => "\x00", "\\'" => "'", "\\\\" => "\\")));
             }
             if ($skip_lines > 0) {
                 $skip_lines--;
